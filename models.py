@@ -2,7 +2,7 @@
 # Customer: stores a user's name and purchase history.
 # FoodItem: stores menu item details such as name, price, category, and popularity rating.
 # Menu: stores the full collection of FoodItem objects and supports category filtering.
-# Transaction: stores selected FoodItem objects for one purchase and will compute total cost later.
+# Transaction: stores selected FoodItem objects for one purchase and computes total cost.
 
 
 class Customer:
@@ -14,11 +14,15 @@ class Customer:
 
     def add_purchase(self, transaction):
         """Add a completed transaction to the customer's purchase history."""
-        pass
+        self.purchase_history.append(transaction)
 
     def is_verified(self):
-        """Check whether this customer is a real user."""
-        pass
+        """
+        Check whether this customer is a real user.
+
+        For this prototype, a customer is verified if they have a non-empty name.
+        """
+        return bool(self.name.strip())
 
 
 class FoodItem:
@@ -39,15 +43,33 @@ class Menu:
 
     def add_item(self, food_item):
         """Add a FoodItem object to the menu."""
-        pass
+        self.items.append(food_item)
 
     def filter_by_category(self, category):
         """Return food items that match the given category."""
-        pass
+        matching_items = []
+
+        for item in self.items:
+            if item.category.lower() == category.lower():
+                matching_items.append(item)
+
+        return matching_items
+
+    def sort_by_popularity(self):
+        """
+        Return menu items sorted by popularity rating.
+
+        Higher popularity ratings should appear first.
+        """
+        return sorted(
+            self.items,
+            key=lambda item: item.popularity_rating,
+            reverse=True
+        )
 
     def get_all_items(self):
         """Return all food items in the menu."""
-        pass
+        return self.items
 
 
 class Transaction:
@@ -59,10 +81,15 @@ class Transaction:
 
     def add_item(self, food_item):
         """Add a selected FoodItem object to the transaction."""
-        pass
+        self.selected_items.append(food_item)
 
     def compute_total(self):
         """Compute the total cost of all selected food items."""
-        pass
+        total = 0
+
+        for item in self.selected_items:
+            total += item.price
+
+        return round(total, 2)
 
         
